@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Montero Judge</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Claude Code makes an animated reel from one sentence. A second Claude grades it against viral reels and lists what to fix before you post. No camera, no editor, no video credits.">
+<meta property="og:title" content="Montero Judge">
+<meta property="og:description" content="One Claude makes the reel. A second Claude grades it before you post it.">
+<meta property="og:image" content="https://montero.cool/judge/sal.jpg">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%2307090a'/%3E%3Ccircle cx='81' cy='130' r='27' fill='%2335d6c6'/%3E%3Ccircle cx='76' cy='126' r='27' fill='%23ff6a13'/%3E%3Ccircle cx='100' cy='100' r='70' fill='none' stroke='%23d6e1dc' stroke-width='20'/%3E%3Cpath fill='%23d6e1dc' d='M30 92 A70 70 0 0 1 170 92 C146 103 54 103 30 92 Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same dark gold system as montero.cool pages; hero = claim + real reel still, then the real score sheet */
+:root{--bg:#0f0e0c;--panel:#16140f;--panel-2:#1c1a14;--line:#34302a;--text:#f6f1e7;--mute:#bdb5a6;--gold:#f5b324;--gold-2:#ffd470;--red:#e2553f;--pass:#7bc96f;
+  --display:"Space Grotesk",Arial,sans-serif;--body:Inter,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 20px/1.55 var(--body)}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding-block:16px}
+.brand{font:500 26px var(--display);text-decoration:none}
+.brand small{font:400 17px var(--body);color:var(--mute);margin-left:8px}
+.mail{font:500 18px var(--body);color:var(--mute);text-decoration:none}.mail:hover{color:var(--gold)}
+.btn{display:inline-block;font:600 20px var(--body);padding:15px 24px;border-radius:10px;text-decoration:none;border:2px solid var(--line);background:transparent;color:var(--text);cursor:pointer;text-align:center}
+.btn.go{background:var(--gold);border-color:var(--gold);color:#1a1204}
+.btn:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center;padding-block:32px 56px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-block:16px 40px}}
+.tag{display:inline-block;font:500 16px var(--mono);color:var(--gold);border:1px solid #4a3a14;border-radius:99px;padding:6px 14px;margin-bottom:18px}
+h1{font:500 clamp(38px,6.4vw,64px)/1.05 var(--display);margin:0 0 18px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{font-size:22px;color:var(--mute);max-width:30em;margin:0 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.still{position:relative;max-width:360px;justify-self:center;width:100%}
+.still img{display:block;width:100%;max-width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.stamp{position:absolute;right:-10px;bottom:22px;background:var(--bg);border:2px solid var(--pass);border-radius:12px;padding:10px 14px;font:500 15px var(--mono);color:var(--mute);transform:rotate(-3deg)}
+.stamp b{display:block;font:500 34px var(--display);color:var(--pass);font-variant-numeric:tabular-nums}
+@media (max-width:420px){.stamp{right:8px}}
+section{padding-block:56px;border-top:1px solid var(--line)}
+.label{font:600 15px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--gold-2);margin-bottom:10px}
+h2{font:500 clamp(30px,5vw,44px)/1.1 var(--display);margin:0 0 14px;text-wrap:balance}
+.sub{color:var(--mute);max-width:36em;margin:0 0 28px}
+/* score sheet */
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;overflow-x:auto}
+.sheet h3{font:500 22px var(--display);margin:0 0 4px}
+.sheet .note{font-size:17px;color:var(--mute);margin:0 0 14px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.r{display:grid;grid-template-columns:52px 1fr 64px;gap:12px;align-items:center;font:400 16px var(--mono);color:var(--mute)}
+.track{position:relative;height:22px;background:var(--panel-2);border-radius:6px}
+.track::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;border-left:2px dashed var(--gold)}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:#6b5a3a}
+.r.pass .bar{background:var(--pass)}
+.r b{font:500 20px var(--display);color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+.r.pass b{color:var(--pass)}
+.axis{display:grid;grid-template-columns:52px 1fr 64px;gap:12px;font:400 14px var(--mono);color:var(--mute);margin-top:6px}
+.axis div{display:flex;justify-content:space-between}
+.gap{height:18px}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.sheets{grid-template-columns:1fr}}
+.quote{font:400 17px var(--mono);color:var(--text);background:var(--panel-2);border-left:3px solid var(--red);border-radius:6px;padding:10px 12px;margin-top:10px}
+.quote span{color:var(--mute)}
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{font:500 25px/1.2 var(--display);margin:0 0 8px}
+.card p{margin:0;color:var(--mute)}
+.step{font:500 16px var(--mono);color:var(--gold);margin-bottom:10px}
+ul.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ul.ticks li{padding-left:30px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:.42em;width:14px;height:8px;border-left:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(-45deg)}
+ul.ticks li span{color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+form{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+input[type=text],input[type=email]{font:400 20px var(--body);padding:15px 16px;border-radius:10px;border:2px solid var(--line);background:#0b0a08;color:var(--text);width:100%}
+input::placeholder{color:#8f8778}
+.hp{position:absolute;left:-9999px}
+#sent{min-height:1.4em;margin:0;color:var(--gold);font-weight:500}
+.qa>div{border-bottom:1px solid var(--line);padding:18px 0}
+.qa b{display:block;font:500 23px var(--display);margin-bottom:4px}
+.qa span{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute);font-size:17px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+@media (prefers-reduced-motion:no-preference){.bar{transition:width .9s ease-out}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="/">Montero <small>Judge</small></a>
+  <a class="mail" href="mailto:emilio@montero.cool">emilio@montero.cool</a>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="tag">score 7.8 / pass mark 7.5 / POST</span>
+    <h1>One Claude makes the reel. <em>A second Claude grades it</em> before you post it.</h1>
+    <p class="lede">Type one sentence into Claude Code. It writes, animates and voices a short vertical video. Then a second Claude scores it against viral reels and lists what to fix. You don't need a camera, an editor or video credits.</p>
+    <div class="ctas"><a class="btn go" href="#get">Get early access</a><a class="btn" href="#scores">See the real scores</a></div>
+  </div>
+  <figure class="still" style="margin:0">
+    <img src="/judge/sal.jpg" alt="Grandpa Sal, the barber from our reel THE SIGN, a round-headed animated character with round glasses and a white mustache" width="540" height="960">
+    <div class="stamp">THE SIGN, final<b>7.8 POST</b></div>
+  </figure>
+</div>
+
+<section id="scores">
+  <div class="label">Real scores from our own reels</div>
+  <h2>Most of what we made didn't pass.</h2>
+  <p class="sub">These are the judge's actual scores and notes on two of our reels. The dashed line is the pass mark of 7.5. One reel never got there, so we shelved it. The other went from 6.9 to 7.8 and passed.</p>
+  <div class="sheets">
+    <div class="sheet">
+      <h3>THE TAPE</h3>
+      <p class="note">Last four rounds, then shelved.</p>
+      <div class="rows">
+        <div class="r"><span>v10</span><div class="track"><div class="bar" data-s="6.1"></div></div><b>6.1</b></div>
+        <div class="r"><span>v11</span><div class="track"><div class="bar" data-s="6.5"></div></div><b>6.5</b></div>
+        <div class="r"><span>v12</span><div class="track"><div class="bar" data-s="6.5"></div></div><b>6.5</b></div>
+        <div class="r"><span>v13</span><div class="track"><div class="bar" data-s="6.8"></div></div><b>6.8</b></div>
+      </div>
+      <div class="axis"><span></span><div><span>5</span><span>7.5</span><span>10</span></div><span></span></div>
+      <div class="quote"><span>v10:</span> the face vanished into the hood.</div>
+      <div class="quote"><span>v12:</span> the couple read as wooden dolls.</div>
+      <div class="quote"><span>v13:</span> shareability stuck at 5; nobody would share it.</div>
+    </div>
+    <div class="sheet">
+      <h3>THE SIGN</h3>
+      <p class="note">Fixed after every round until it passed.</p>
+      <div class="rows">
+        <div class="r"><span>v1</span><div class="track"><div class="bar" data-s="6.9"></div></div><b>6.9</b></div>
+        <div class="r"><span>v2</span><div class="track"><div class="bar" data-s="7.0"></div></div><b>7.0</b></div>
+        <div class="r"><span>v3</span><div class="track"><div class="bar" data-s="7.3"></div></div><b>7.3</b></div>
+        <div class="r"><span>v4</span><div class="track"><div class="bar" data-s="7.7"></div></div><b>7.7</b></div>
+        <div class="r pass"><span>v6</span><div class="track"><div class="bar" data-s="7.8"></div></div><b>7.8</b></div>
+      </div>
+      <div class="axis"><span></span><div><span>5</span><span>7.5</span><span>10</span></div><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="label">How it works</div>
+  <h2>From one sentence to a reel that passed.</h2>
+  <div class="grid3">
+    <div class="card"><div class="step">1. You type</div><h3>One sentence</h3><p>For example: "make a why video about why tires have little hairs." You read the script before anything renders.</p></div>
+    <div class="card"><div class="step">2. Claude builds</div><h3>Script, animation, voice</h3><p>Every frame is drawn in code. A fact-checker checks the script, and a video checker watches every frame for mistakes.</p></div>
+    <div class="card"><div class="step">3. The judge grades</div><h3>Score and fix list</h3><p>A second Claude compares the reel with viral reels, scores it, and lists what to change. You post only when it passes.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="two">
+    <div>
+      <div class="label">What's in the kit</div>
+      <h2>Everything runs on your laptop.</h2>
+      <ul class="ticks">
+        <li>Three video formats <span>"Why does X have Y?" 3D explainers, a story that escalates step by step, and a flat 2D format for businesses.</span></li>
+        <li>The judge <span>scores each reel against viral reels and lists the fixes.</span></li>
+        <li>Quality checks <span>for loudness, dead air, black frames and words that are hard to hear, plus a frame-by-frame video checker.</span></li>
+        <li>Script writer and fact-checker agents</li>
+        <li>The method, written as linked notes</li>
+      </ul>
+    </div>
+    <div>
+      <div class="label">What you need</div>
+      <h2>Claude Code and a normal laptop.</h2>
+      <ul class="ticks">
+        <li>Claude Code <span>on a paid Claude plan.</span></li>
+        <li>A Windows 10/11 or Mac laptop <span>with 8 GB of memory (16 GB is better) and about 3 GB free.</span></li>
+        <li>Node, Python and ffmpeg <span>Setup checks for them and tells you how to install anything missing.</span></li>
+        <li>Setup takes 10 to 20 minutes <span>with one command.</span></li>
+        <li>Optional <span>an ElevenLabs key for the best voice. A free voice works without one.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="get">
+  <div class="two">
+    <div>
+      <div class="label">Early access</div>
+      <h2>Be first when the kit opens.</h2>
+      <p class="sub">Leave your email and we'll tell you the day the kit opens, with the launch price.</p>
+      <form id="jform" name="judge-kit" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="judge-kit">
+        <input type="hidden" name="page" value="judge">
+        <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
+        <label for="j-email" class="label" style="margin:0">Email</label>
+        <input id="j-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+        <label for="j-ig" class="label" style="margin:0">Instagram or TikTok handle (optional)</label>
+        <input id="j-ig" type="text" name="handle" placeholder="@yourhandle">
+        <button class="btn go" type="submit">Put me on the list</button>
+        <p id="sent" role="status"></p>
+      </form>
+    </div>
+    <div class="qa">
+      <div><b>Will my reels go viral?</b><span>No one can promise views. The judge stops weak reels before you post them. The idea and the posting are still up to you.</span></div>
+      <div><b>Do I need to know how to code?</b><span>No. You paste one setup command, then talk to Claude Code in plain sentences. It writes and runs the code.</span></div>
+      <div><b>Can you make the videos for me?</b><span>Yes. If you'd rather not run it yourself, email <a href="mailto:emilio@montero.cool">emilio@montero.cool</a> and we'll make animated videos for your brand.</span></div>
+      <div><b>Where did the scores come from?</b><span>From our own reels, THE TAPE and THE SIGN, graded by the same judge agent that comes in the kit.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><span>Montero</span><span><a href="mailto:emilio@montero.cool">emilio@montero.cool</a> · <a href="https://montero.cool">montero.cool</a></span></footer>
+</div>
+<script>
+(function(){
+  var bars=document.querySelectorAll('.bar');
+  function w(s){return Math.max(0,Math.min(100,(s-5)/5*100))+'%'}
+  bars.forEach(function(b){b.style.width=w(+b.dataset.s)});
+  var f=document.getElementById('jform'),st=document.getElementById('sent');
+  f.addEventListener('submit',function(e){e.preventDefault();st.textContent='Sending...';
+    fetch('/__forms.html',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+      .then(function(r){if(!r.ok)throw 0;st.textContent='Got it. We'll email you when the kit opens.';f.reset()})
+      .catch(function(){st.textContent='That did not go through. Please email emilio@montero.cool.'})});
+})();
+</script>
+</body>
+</html>
