@@ -17,7 +17,8 @@ const nextConfig = {
   // every staffing URL sends visitors to the homepage. Remove to restore.
   async redirects() {
     const paused = ['/recruitment', '/recruiting', '/recruiting/:path*', '/weekly', '/video', '/video/:path*',
-      '/v/:path*', '/ad/:path*', '/apply/:path*', '/start', '/jobmap/:path*']
+      '/v/:path*', '/ad/:path*', '/apply/:path*', '/start', '/jobmap/:path*',
+      '/judge', '/judge/:path*'] // 12/13: judge page paused until a quality reel exists
     return [{ source: '/lots', destination: '/builders/', permanent: false },
       ...paused.map((source) => ({ source, destination: '/', permanent: false }))]
   },
