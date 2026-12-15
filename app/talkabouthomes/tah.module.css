@@ -1,0 +1,213 @@
+/* Brand taken from the Talk About Homes logo: navy house, yellow door and window, warm paper ground.
+   Layout: one narrow column like a phone screen; reels shown as real 9:16 posters. */
+.page {
+  --paper: #fcf5e6;
+  --paper-2: #f4ead3;
+  --navy: #1d3461;
+  --navy-soft: #4a5a7a;
+  --yellow: #f5c34b;
+  --line: #e4d6b8;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--navy);
+  padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.logo {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  display: block;
+}
+.name {
+  font-size: clamp(30px, 8vw, 40px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 6px 0 0;
+}
+.handle {
+  font-size: 14px;
+  color: var(--navy-soft);
+  margin: 0;
+}
+.bio {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 4px 0 0;
+  max-width: 34ch;
+  text-wrap: balance;
+}
+.follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.follow:hover { transform: translateY(-1px); }
+.follow:focus-visible, .reel:focus-visible, .ask a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--navy-soft);
+  margin: 0 0 12px;
+}
+.reels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.reel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--navy);
+}
+.reel:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.poster {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--paper-2);
+  max-width: 100%;
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.reel:hover .poster img { transform: scale(1.03); }
+.play {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--yellow);
+  display: grid;
+  place-items: center;
+}
+.views {
+  position: absolute;
+  right: 10px;
+  bottom: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+.term {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--yellow);
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.reel:first-child .title { font-size: 22px; letter-spacing: -0.01em; }
+.note {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--navy-soft);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ask {
+  background: var(--navy);
+  color: var(--paper);
+  border-radius: 20px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ask h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+.ask p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+.ask a {
+  margin-top: 6px;
+  align-self: flex-start;
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 11px 20px;
+  border-radius: 999px;
+}
+.foot {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--navy-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.foot a { color: var(--navy); }
+@media (max-width: 420px) {
+  .reel:first-child { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .follow, .poster img { transition: none; }
+}

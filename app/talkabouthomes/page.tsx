@@ -1,8 +1,17 @@
 import type { Metadata } from 'next'
+import { DM_Sans } from 'next/font/google'
+import s from './tah.module.css'
+
+const font = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '700', '800'] })
 
 export const metadata: Metadata = {
   title: 'Talk About Homes',
-  description: 'Short, plain-English videos about the money side of owning a home: taxes, selling, renting and buying.',
+  description: 'Home money, explained simply. Short videos on taxes, selling, renting and buying.',
+  openGraph: {
+    title: 'Talk About Homes',
+    description: 'Home money, explained simply.',
+    images: ['/talkabouthomes/logo.jpg'],
+  },
 }
 
 const IG = 'https://www.instagram.com/talkabouthomes/'
@@ -10,112 +19,83 @@ const IG = 'https://www.instagram.com/talkabouthomes/'
 const reels = [
   {
     href: 'https://www.instagram.com/reel/Dg7u57sBS71/',
-    tag: 'Most saved',
-    title: 'How investors sell a rental and put off the tax bill',
-    note: 'The 1031 exchange, explained simply.',
+    img: '/talkabouthomes/r1031.jpg',
+    term: '1031 exchange',
+    views: '2.7K views',
+    title: 'Sell a rental without handing the profit to the IRS',
+    note: 'How investors roll their gain into the next property and put off the tax, built one part at a time.',
   },
   {
     href: 'https://www.instagram.com/reel/DgnS7MAhD4p/',
-    tag: 'Most shared',
+    img: '/talkabouthomes/parents.jpg',
+    term: 'Step-up in basis',
+    views: '2.4K views',
     title: "Don't let your parents give you their house",
-    note: 'What to do instead, and why it matters at tax time.',
+    note: 'Why inheriting it can beat getting it as a gift.',
   },
   {
     href: 'https://www.instagram.com/reel/DgVJ_3hOvh8/',
-    tag: 'Home tip',
+    img: '/talkabouthomes/lighting.jpg',
+    term: 'Home tip',
+    views: '1.7K views',
     title: "Your room isn't ugly. Your lighting is.",
-    note: 'One cheap fix that changes how a room feels.',
+    note: 'One cheap change that makes a room look warm.',
   },
 ]
 
-const c = {
-  bg: '#0d1b2a',
-  card: '#152a40',
-  line: '#24415f',
-  ink: '#f4f7fb',
-  soft: '#a9bdd2',
-  gold: '#f2c14e',
+function Play() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+      <path d="M4 2.5v9l7.5-4.5z" fill="#1d3461" />
+    </svg>
+  )
 }
 
 export default function TalkAboutHomes() {
   return (
-    <main
-      style={{
-        minHeight: '100vh',
-        background: c.bg,
-        color: c.ink,
-        padding: '48px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px))',
-      }}
-    >
-      <div style={{ maxWidth: 520, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <header style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
-          <div
-            aria-hidden
-            style={{
-              width: 76, height: 76, borderRadius: '50%', margin: '0 auto', background: c.gold, color: c.bg,
-              display: 'grid', placeItems: 'center', fontWeight: 800, fontSize: 28, letterSpacing: 1,
-            }}
-          >
-            TAH
-          </div>
-          <h1 style={{ fontSize: 32, lineHeight: 1.1, margin: '8px 0 0', fontWeight: 700 }}>Talk About Homes</h1>
-          <p style={{ color: c.soft, margin: 0, fontSize: 16, lineHeight: 1.5 }}>
-            Short videos about the money side of owning a home: taxes, selling, renting and buying. Explained in plain English.
-          </p>
+    <main className={`${s.page} ${font.className}`}>
+      <div className={s.wrap}>
+        <header className={s.head}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={s.logo} src="/talkabouthomes/logo.jpg" alt="Talk About Homes logo" width={88} height={88} />
+          <h1 className={s.name}>Talk About Homes</h1>
+          <p className={s.handle}>@talkabouthomes</p>
+          <p className={s.bio}>Home money, explained simply. Taxes, selling, renting and buying, each in under two minutes.</p>
+          <a className={s.follow} href={IG}>Follow on Instagram</a>
         </header>
 
-        <a href={IG} style={btn(true)}>Follow on Instagram</a>
+        <section aria-labelledby="watch">
+          <h2 id="watch" className={s.label}>Most watched</h2>
+          <div className={s.reels}>
+            {reels.map((r) => (
+              <a key={r.href} className={s.reel} href={r.href}>
+                <div className={s.poster}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={r.img} alt="" loading="lazy" />
+                  <span className={s.play}><Play /></span>
+                  <span className={s.views}>{r.views}</span>
+                </div>
+                <div className={s.text}>
+                  <span className={s.term}>{r.term}</span>
+                  <span className={s.title}>{r.title}</span>
+                  <span className={s.note}>{r.note}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
 
-        <h2 style={{ fontSize: 13, letterSpacing: 1.5, textTransform: 'uppercase', color: c.soft, margin: '16px 0 0', fontWeight: 600 }}>
-          Start with these
-        </h2>
-        {reels.map((r) => (
-          <a key={r.href} href={r.href} style={{ ...card, textDecoration: 'none', color: c.ink }}>
-            <span style={{ color: c.gold, fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase' }}>{r.tag}</span>
-            <span style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.3 }}>{r.title}</span>
-            <span style={{ color: c.soft, fontSize: 15 }}>{r.note}</span>
-          </a>
-        ))}
+        <section className={s.ask}>
+          <h2>Have a question about your home?</h2>
+          <p>Send it in. The best questions become the next videos.</p>
+          <a href="mailto:emilio@montero.cool?subject=Question%20for%20Talk%20About%20Homes">Send a question</a>
+        </section>
 
-        <a
-          href="mailto:emilio@montero.cool?subject=Question%20for%20Talk%20About%20Homes"
-          style={{ ...btn(false), marginTop: 8 }}
-        >
-          Ask a question for a future video
-        </a>
-
-        <p style={{ color: c.soft, fontSize: 13, lineHeight: 1.5, textAlign: 'center', margin: '24px 0 0' }}>
-          For education only. Not tax, legal or financial advice. Talk to a CPA or attorney about your situation.
-        </p>
-        <p style={{ color: c.soft, fontSize: 13, textAlign: 'center', margin: 0 }}>
-          Videos made by <a href="/" style={{ color: c.gold }}>Montero</a>
-        </p>
+        <footer className={s.foot}>
+          <span>For education only, not tax, legal or financial advice. Ask a CPA or attorney about your own situation.</span>
+          <span>Videos made by <a href="/">Montero</a></span>
+        </footer>
       </div>
     </main>
   )
-}
-
-const card: React.CSSProperties = {
-  background: c.card,
-  border: `1px solid ${c.line}`,
-  borderRadius: 14,
-  padding: '16px 18px',
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 4,
-}
-
-function btn(primary: boolean): React.CSSProperties {
-  return {
-    display: 'block',
-    textAlign: 'center',
-    padding: '15px 18px',
-    borderRadius: 999,
-    fontWeight: 700,
-    fontSize: 16,
-    textDecoration: 'none',
-    background: primary ? c.gold : 'transparent',
-    color: primary ? c.bg : c.ink,
-    border: primary ? 'none' : `1px solid ${c.line}`,
-  }
 }
