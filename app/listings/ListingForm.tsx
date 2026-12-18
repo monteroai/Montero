@@ -232,7 +232,7 @@ export function ListingForm() {
   if (status === 'done') {
     return (
       <div className={s.done} role="status">
-        <strong>Got it.</strong> Your free reel will be in your inbox within 24 hours.
+        <strong>Got it.</strong> Your reel will be in your inbox within 24 hours.
       </div>
     )
   }
