@@ -194,6 +194,10 @@
 
 .pricing {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
   background: var(--paper-2);
   border-radius: 14px;
   padding: 14px 16px;
@@ -443,3 +447,19 @@
 @media (prefers-reduced-motion: reduce) {
   .cta, .submit { transition: none; }
 }
+
+.priceLine { margin: 0; }
+.priceNote { margin: 0; font-size: 14px; opacity: .75; }
+.buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+.buy:hover { background: var(--navy); color: var(--paper); }
+.buy:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }

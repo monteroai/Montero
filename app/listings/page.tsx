@@ -3,6 +3,8 @@ import { DM_Sans } from 'next/font/google'
 import s from './listings.module.css'
 import { ExampleReel, ListingForm } from './ListingForm'
 
+const BUY_URL = 'https://buy.stripe.com/eVq4gBcsj5eB3yG1aHfbq0a'
+
 const font = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '700', '800'] })
 
 export const metadata: Metadata = {
@@ -51,9 +53,14 @@ export default function ListingsPage() {
           </ol>
         </section>
 
-        <p className={s.pricing}>
-          <strong>Pricing:</strong> first reel free, then $30 per listing.
-        </p>
+        <section className={s.pricing} aria-labelledby="pricing-title">
+          <h2 id="pricing-title" className={s.label}>Pricing</h2>
+          <p className={s.priceLine}>
+            Your first reel is free. After that, each listing reel is <strong>$19</strong>.
+          </p>
+          <a className={s.buy} href={BUY_URL}>Buy a listing reel for $19</a>
+          <p className={s.priceNote}>Secure checkout by Stripe. After you pay, you come back here to upload your photos.</p>
+        </section>
 
         <section id="order" className={s.card} aria-labelledby="order-title">
           <h2 id="order-title" className={s.cardTitle}>Order your free reel</h2>
